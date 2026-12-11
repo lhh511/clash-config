@@ -1,6 +1,6 @@
 # clash-config
 
-TINA 的 Clash 配置底座，按 LINUX DO 保姆级教学搭的订阅转换方案。
+我的 Clash 配置底座，按 LINUX DO 保姆级教学搭的订阅转换方案。
 
 来源帖：[掰碎了给你讲！Clash配置文件详解（含实战演练）](https://linux.do/t/topic/163682)
 

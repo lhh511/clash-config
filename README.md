@@ -29,7 +29,7 @@ https://raw.githubusercontent.com/lhh511/clash-config/main/lhh-remote.ini
 
 - 国内、局域网 → 🎯 全球直连
 - 广告 → 🛑 广告拦截
-- OpenAI → 🤖 AI 专线（默认 🇺🇲 美国节点）
+- OpenAI → gpt 固定、Gemini → Gemini 固定、Google → 谷歌服务固定、Claude → 🤖 AI 专线（见下节）
 - Telegram / YouTube / Netflix / 国外媒体 → 各自的策略组
 - 其余国外 → 🚀 节点选择，默认 ♻️ 自动选择
 - 兜底 → 🐟 漏网之鱼
@@ -40,6 +40,23 @@ https://raw.githubusercontent.com/lhh511/clash-config/main/lhh-remote.ini
 
 1. **台湾组必须挂进主组**：2026-11-26 发现过，🇹🇼 台湾组建了却没挂进 🚀 节点选择，Google 流量永远走不到台湾。现在主组和 Telegram 组里都有台湾组。
 2. **这个仓库是公开模板，别放密钥**：不要把订阅链接、节点 UUID、机场 token 提交进来。节点只在订阅转换那一步注入，转换完的最终配置存在你本地，别上传。
+
+## 固定组（2026-12-11 v2，并入 GPT 优化版）
+
+GPT 优化版完整配置的思路是把容易漂移的关键服务钉死，不再交给机场自动测速：
+
+- OpenAI → **gpt 固定**，默认美国节点
+- Gemini（含 Antigravity）→ **Gemini 固定**，默认日本节点
+- Google 账号关键域名 → **谷歌服务固定**，默认美国节点
+- Claude 等其他 AI → 🤖 AI 专线
+
+模板（本仓库）里这四个组是按地区组拼的，组内第一个即默认。但 `.ini` 表达不了私有完整配置里的精确钉节点：hidden 单节点包装组、`default-selected`、`empty-fallback: REJECT`、DOMAIN + 进程 AND 规则、MESL 订阅源，那些只在私有完整配置 `clash-verge-gpt.yaml` 里，不进这个公开仓库。
+
+注意 `empty-fallback: REJECT` 的代价：固定节点一旦在订阅里改名或下线，对应服务会直接断（REJECT），不会自动降级到别的节点。节点改名后要先去私有配置里改固定组。
+
+## 私有完整配置，不在这个仓库里
+
+`clash-verge-gpt.yaml` 是直接给 Clash Verge 导入的完整配置，含自建节点密钥、机场订阅 token 和 MESL 订阅源，**绝不能提交到这个公开仓库**，也别外传。改订阅、改固定节点都在那份文件里改。
 
 ## 改配置
 
